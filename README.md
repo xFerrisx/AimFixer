@@ -14,6 +14,20 @@ npm run preview  # preview the production build
 
 Requires Node.js 20.19+ (developed on Node 24).
 
+## GitHub Pages
+
+The repository ships with [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which tests, builds, and deploys `dist/` to GitHub Pages on every push to `main`. The Vite `base` is relative (`./`), so assets resolve correctly under the project path `/AimFixer/` as well as at a domain root or any static subdirectory.
+
+Target URL: **https://xferrisx.github.io/AimFixer/**
+
+One-time repository setup:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main`, or run **Deploy to GitHub Pages** manually from the Actions tab.
+
+If Pages is not enabled yet, the first deployment job can fail with a Pages configuration error; enable it with the steps above and re-run the workflow. For a manual static upload, `npm run build` produces a self-contained `dist/` folder that can be served from any web root.
+
 ## What it does
 
 - **Baseline setup** — game preset, in-game sensitivity, DPI, and mousepad width. Derived eDPI and approximate cm/360 are shown alongside a broad preset comfort band. Baseline inputs are optional; defaults can be used.
@@ -26,6 +40,10 @@ Requires Node.js 20.19+ (developed on Node 24).
 ## Project structure
 
 ```text
+.github/
+  workflows/    GitHub Pages test + build + deploy workflow
+public/
+  .nojekyll     Keeps static hosting from trying to process the build
 src/
   baseline/     Game presets, eDPI/cm-360 math, comfort-band context
   drills/       Plans, deterministic RNG, target placement, trial state machine,
